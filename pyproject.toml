@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pigcode-collector"
+version = "0.1.0"
+description = "Multi-source tech forum aggregation toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4>=4.12.0",
+  "fastapi>=0.115.0",
+  "jinja2>=3.1.0",
+  "requests>=2.31.0",
+  "uvicorn>=0.30.0",
+]
+
+[project.scripts]
+pigcode = "pigcode_collector.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pigcode_collector = ["templates/*.html", "static/*.css", "static/*.js"]

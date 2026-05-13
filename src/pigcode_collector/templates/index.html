@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小猪码收集</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="backdrop backdrop-a"></div>
+    <div class="backdrop backdrop-b"></div>
+    <div class="mesh"></div>
+
+    <header class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">PigCode Radar</p>
+        <h1>把散落天下奇闻，整理成一张每天都能读的码农情报台</h1>
+        <p class="hero-lead">
+          多站点采集、统一 API 和可视化面板。
+          后续扩展搜索引擎、移动端首页，打造一套真正的资源导航系统。
+        </p>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-card hero-card-main">
+          <span class="hero-label">当前视图</span>
+          <strong id="modeLabel">全站聚合</strong>
+          <p id="modeHint">一次查看全部站点的推荐内容</p>
+        </div>
+        <div class="hero-card hero-card-sub">
+          <span class="hero-label">数据策略</span>
+          <strong>10 分钟缓存</strong>
+          <p>默认秒开，按需强制刷新</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="control-rail panel">
+        <div class="rail-block">
+          <div class="block-title-row">
+            <p class="eyebrow">Navigator</p>
+            <h2>站点切换</h2>
+          </div>
+          <div class="source-list" id="sourceList">
+            <button class="source-pill is-active" data-source="all">
+              <span>全部站点</span>
+              <small>聚合视角</small>
+            </button>
+            {% for source in sources %}
+            <button class="source-pill" data-source="{{ source.source_id }}">
+              <span>{{ source.source_name }}</span>
+              <small>{{ source.source_id }}</small>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="rail-block">
+          <label class="field-label" for="searchInput">标题过滤</label>
+          <input id="searchInput" class="field-input" type="search" placeholder="输入关键词，例如 AI / 逆向 / 抓包">
+        </div>
+
+        <div class="rail-block button-stack">
+          <button id="loadCachedBtn" class="btn btn-primary" type="button">读取缓存内容</button>
+          <button id="refreshBtn" class="btn btn-secondary" type="button">强制刷新当前视图</button>
+        </div>
+
+        <div class="rail-block rail-note">
+          <p class="eyebrow">Why This Layout</p>
+          <p>
+            左侧负责“切换”和“过滤”，右侧专注“阅读”和“比较”。
+            这样后续接入更多站点时，界面不会因为功能增长而失控。
+          </p>
+        </div>
+      </aside>
+
+      <section class="content-column">
+        <section class="metrics-grid" id="metricsGrid">
+          <article class="metric-card panel">
+            <span class="metric-label">站点数量</span>
+            <strong class="metric-value" id="sourceCount">0</strong>
+            <p class="metric-note">当前已加载的站点数量</p>
+          </article>
+          <article class="metric-card panel">
+            <span class="metric-label">成功抓取</span>
+            <strong class="metric-value" id="successCount">0</strong>
+            <p class="metric-note">接口成功返回的站点</p>
+          </article>
+          <article class="metric-card panel">
+            <span class="metric-label">内容条目</span>
+            <strong class="metric-value" id="itemCount">0</strong>
+            <p class="metric-note">当前视图中的帖子总数</p>
+          </article>
+          <article class="metric-card panel">
+            <span class="metric-label">栏目数量</span>
+            <strong class="metric-value" id="sectionCount">0</strong>
+            <p class="metric-note">当前视图中的栏目总数</p>
+          </article>
+        </section>
+
+        <section class="board panel">
+          <div class="board-head">
+            <div>
+              <p class="eyebrow">Live Board</p>
+              <h2 id="boardTitle">全站内容流</h2>
+            </div>
+            <div class="board-meta">
+              <span class="status-chip" id="loadingState">待加载</span>
+              <span class="timestamp" id="updatedAt">尚未抓取</span>
+            </div>
+          </div>
+
+          <div class="error-box hidden" id="errorBox"></div>
+          <div class="sections-container" id="sectionsContainer"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.__PIGCODE_SOURCES__ = {{ sources | tojson }};
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
